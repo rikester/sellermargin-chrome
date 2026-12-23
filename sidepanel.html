@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SellerMargin</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon-48.png" alt="SellerMargin" class="brand-icon" width="24" height="24" />
+        <div>
+          <h1 class="brand-title">SellerMargin</h1>
+          <p class="brand-subtitle">6-Marketplace Profit &amp; Pricing</p>
+        </div>
+      </div>
+      <a id="upgradeHeaderBtn" class="btn-pro-pill" href="#" target="_blank" rel="noopener noreferrer">
+        Pro $19
+      </a>
+    </header>
+
+    <section class="mode-switch" role="tablist" aria-label="Calculator Mode">
+      <button id="modeForwardBtn" class="mode-btn active" type="button" role="tab" aria-selected="true">
+        Profit Check
+      </button>
+      <button id="modeReverseBtn" class="mode-btn" type="button" role="tab" aria-selected="false">
+        Target Profit
+      </button>
+    </section>
+
+    <section class="card inputs-card">
+      <div class="input-grid">
+        <label class="field field-primary">
+          <span id="primaryInputLabel" class="field-label">Sale Price ($)</span>
+          <div class="input-wrap">
+            <span class="prefix">$</span>
+            <input id="primaryInput" type="number" min="0" step="0.01" value="45.00" inputmode="decimal" />
+          </div>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Item Cost (COGS)</span>
+          <div class="input-wrap">
+            <span class="prefix">$</span>
+            <input id="cogsInput" type="number" min="0" step="0.01" value="12.00" inputmode="decimal" />
+          </div>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Shipping Paid</span>
+          <div class="input-wrap">
+            <span class="prefix">$</span>
+            <input id="shippingInput" type="number" min="0" step="0.01" value="5.50" inputmode="decimal" />
+          </div>
+        </label>
+      </div>
+
+      <div class="toggles">
+        <label class="toggle-item">
+          <input id="etsyOffsiteToggle" type="checkbox" />
+          <span class="toggle-slider"></span>
+          <span class="toggle-text">Etsy Offsite Ads <span class="badge-muted">+15%</span></span>
+        </label>
+
+        <label class="toggle-item">
+          <input id="depopBoostedToggle" type="checkbox" />
+          <span class="toggle-slider"></span>
+          <span class="toggle-text">Depop Boosted <span class="badge-muted">+10%</span></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card results-card">
+      <div class="section-header">
+        <h2 id="resultsTitle" class="section-title">Marketplace Comparison</h2>
+        <span id="bestSummaryBadge" class="best-badge">Best: —</span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th>Platform</th>
+              <th id="colMetricHeader" class="num">Net Profit</th>
+              <th class="num">Fees</th>
+              <th class="num">Margin / ROI</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card sku-card">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Saved SKU Sourcing Log</h2>
+          <p id="skuLimitText" class="sku-limit-text">0 / 5 free SKUs used</p>
+        </div>
+        <button id="exportCsvBtn" class="btn-secondary" type="button" title="Export Saved SKUs to CSV (Pro)">
+          Export CSV <span class="pro-tag">PRO</span>
+        </button>
+      </div>
+
+      <div class="sku-save-row">
+        <input id="skuNameInput" class="sku-input" type="text" maxlength="60" placeholder="SKU / Item name (e.g. Nike Dunk Low)" />
+        <button id="saveSkuBtn" class="btn-primary" type="button">Save SKU</button>
+      </div>
+
+      <p id="skuNotice" class="sku-notice" hidden></p>
+
+      <ul id="skuList" class="sku-list"></ul>
+      <p id="skuEmpty" class="sku-empty">No saved SKUs yet. Save an item to track sourcing margins.</p>
+
+      <div class="pro-banner">
+        <div class="pro-banner-copy">
+          <strong>Unlock SellerMargin Pro</strong>
+          <span>Unlimited SKU log + 1-Click CSV Export</span>
+        </div>
+        <a id="upgradeFooterBtn" class="btn-upgrade" href="#" target="_blank" rel="noopener noreferrer">
+          Upgrade to Pro ($19)
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

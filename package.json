@@ -1,0 +1,10 @@
+{
+  "name": "sellermargin-chrome",
+  "version": "1.0.0",
+  "description": "SellerMargin — Reseller & Marketplace Profit Calculator Chrome Extension",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "private": true
+}
