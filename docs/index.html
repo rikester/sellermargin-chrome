@@ -4,6 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>SellerMargin — 6-Marketplace Profit &amp; Reverse Pricing Extension</title>
+  <meta name="description" content="Compare Etsy, eBay, Poshmark, Mercari, Depop & Shopify fees side-by-side and calculate reverse target-profit pricing in your Chrome or Firefox side panel." />
+  <link rel="canonical" href="https://rikester.github.io/sellermargin-chrome/" />
   <style>
     :root { --bg:#07111a; --surface:#0f172a; --border:#1e293b; --text:#f8fafc; --muted:#94a3b8; --accent:#10b981; --cyan:#38bdf8; }
     * { box-sizing:border-box; }
@@ -34,6 +36,29 @@
     </div>
 
     <div class="card">
+      <h2 style="margin-top:0;">Live 6-Marketplace Profit Mini-Calculator</h2>
+      <p style="color:var(--muted);margin-top:0;font-size:0.92rem;">Test real fee deductions across Etsy, eBay, Poshmark, Mercari, Depop, and Shopify before you list.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px;">
+        <label style="font-size:0.85rem;color:#cbd5e1;">Sale Price ($)<input id="smPrice" type="number" min="1" step="0.5" value="35" style="width:100%;margin-top:4px;padding:8px 10px;border-radius:8px;border:1px solid #334155;background:#07111a;color:#f8fafc;" /></label>
+        <label style="font-size:0.85rem;color:#cbd5e1;">Item Cost / COGS ($)<input id="smCogs" type="number" min="0" step="0.5" value="10" style="width:100%;margin-top:4px;padding:8px 10px;border-radius:8px;border:1px solid #334155;background:#07111a;color:#f8fafc;" /></label>
+        <label style="font-size:0.85rem;color:#cbd5e1;">Shipping ($)<input id="smShip" type="number" min="0" step="0.5" value="5" style="width:100%;margin-top:4px;padding:8px 10px;border-radius:8px;border:1px solid #334155;background:#07111a;color:#f8fafc;" /></label>
+      </div>
+      <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;font-size:0.9rem;">
+          <thead>
+            <tr style="text-align:left;border-bottom:1px solid #334155;color:#94a3b8;">
+              <th style="padding:8px 6px;">Marketplace</th>
+              <th style="padding:8px 6px;">Fees</th>
+              <th style="padding:8px 6px;">Net Profit</th>
+              <th style="padding:8px 6px;">Margin</th>
+            </tr>
+          </thead>
+          <tbody id="smRows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
       <img src="./screenshot-1280x800.jpg" alt="SellerMargin 6-Marketplace Profit Calculator Screenshot" />
     </div>
 
@@ -56,5 +81,41 @@
       </ul>
     </div>
   </div>
+  <script>
+    (function () {
+      const pEl = document.getElementById('smPrice');
+      const cEl = document.getElementById('smCogs');
+      const sEl = document.getElementById('smShip');
+      const tbody = document.getElementById('smRows');
+      const platforms = [
+        { name: 'Shopify', fee: (p) => p * 0.029 + 0.30 },
+        { name: 'Etsy', fee: (p) => p * 0.095 + 0.45 },
+        { name: 'Depop', fee: (p) => p * 0.033 + 0.45 },
+        { name: 'Mercari', fee: (p) => p * 0.129 + 0.50 },
+        { name: 'eBay', fee: (p) => p * 0.136 + 0.40 },
+        { name: 'Poshmark', fee: (p) => (p < 15 ? 2.95 : p * 0.20) },
+      ];
+      function calc() {
+        const price = Math.max(0, Number(pEl.value) || 0);
+        const cost = (Math.max(0, Number(cEl.value) || 0)) + (Math.max(0, Number(sEl.value) || 0));
+        const rows = platforms.map((m) => {
+          const fees = price > 0 ? Math.round((m.fee(price) + Number.EPSILON) * 100) / 100 : 0;
+          const net = Math.round((price - fees - cost + Number.EPSILON) * 100) / 100;
+          const margin = price > 0 ? Math.round(((net / price) * 100 + Number.EPSILON) * 10) / 10 : 0;
+          return { name: m.name, fees, net, margin };
+        }).sort((a, b) => b.net - a.net);
+        tbody.innerHTML = rows.map((r) =>
+          `<tr style="border-bottom:1px solid #1e293b;">
+            <td style="padding:8px 6px;font-weight:700;">${r.name}</td>
+            <td style="padding:8px 6px;color:#94a3b8;">$${r.fees.toFixed(2)}</td>
+            <td style="padding:8px 6px;font-weight:700;color:${r.net >= 0 ? '#6ee7b7' : '#fca5a5'};">$${r.net.toFixed(2)}</td>
+            <td style="padding:8px 6px;color:#cbd5e1;">${r.margin.toFixed(1)}%</td>
+          </tr>`
+        ).join('');
+      }
+      [pEl, cEl, sEl].forEach((el) => el.addEventListener('input', calc));
+      calc();
+    })();
+  </script>
 </body>
 </html>
