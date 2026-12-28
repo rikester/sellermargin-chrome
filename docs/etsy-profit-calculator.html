@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Etsy Profit &amp; Reverse Pricing Calculator (2026 Fees + Offsite Ads) | SellerMargin</title>
+  <meta name="description" content="Calculate exact Etsy 2026 fees (6.5% transaction, 3% + $0.25 payment, $0.20 listing, optional 15% Offsite Ads) and reverse target-profit listing price." />
+  <link rel="canonical" href="https://rikester.github.io/sellermargin-chrome/etsy-profit-calculator.html" />
+  <style>
+    :root { --bg:#07111a; --surface:#0f172a; --border:#1e293b; --text:#f8fafc; --muted:#94a3b8; --accent:#10b981; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    .wrap { max-width:960px; margin:0 auto; padding:34px 20px 60px; }
+    .nav { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:22px; font-size:0.86rem; }
+    .nav a { color:#6ee7b7; text-decoration:none; padding:5px 10px; border:1px solid #1e293b; border-radius:999px; background:#0f172a; }
+    h1 { font-size:clamp(1.7rem,3.4vw,2.45rem); margin:0 0 10px; line-height:1.15; }
+    .lead { color:var(--muted); margin:0 0 22px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:22px; margin-bottom:18px; }
+    label { display:block; font-size:0.86rem; color:#cbd5e1; margin-bottom:10px; }
+    input[type="number"] { width:100%; margin-top:4px; padding:9px 10px; border-radius:8px; border:1px solid #334155; background:#07111a; color:#f8fafc; }
+    .stat { font-size:1.75rem; font-weight:800; color:#6ee7b7; }
+    .btn-row { display:flex; gap:12px; flex-wrap:wrap; margin-top:18px; }
+    .btn { display:inline-block; background:var(--accent); color:#052e16; font-weight:800; padding:11px 18px; border-radius:10px; text-decoration:none; }
+    .btn-sec { background:#1e293b; color:var(--text); border:1px solid #334155; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a href="./">&larr; SellerMargin Home</a>
+      <a href="./etsy-profit-calculator.html">Etsy Calculator</a>
+      <a href="./ebay-fee-calculator.html">eBay Calculator</a>
+      <a href="./poshmark-profit-calculator.html">Poshmark Calculator</a>
+      <a href="./mercari-depop-fee-calculator.html">Mercari vs Depop</a>
+    </nav>
+    <h1>Etsy Profit &amp; Reverse Pricing Calculator</h1>
+    <p class="lead">Exact Etsy fee breakdown: 6.5% transaction + 3% + $0.25 payment + $0.20 listing (plus optional 15% Offsite Ads).</p>
+    <div class="grid">
+      <div class="card">
+        <h2 style="margin-top:0;">Forward Net Profit</h2>
+        <label>Sale Price ($)<input id="fPrice" type="number" min="1" step="0.5" value="35" /></label>
+        <label>Item Cost / COGS ($)<input id="fCogs" type="number" min="0" step="0.5" value="10" /></label>
+        <label>Shipping Cost ($)<input id="fShip" type="number" min="0" step="0.5" value="5" /></label>
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input id="fAds" type="checkbox" /> Include 15% Offsite Ads fee</label>
+        <div style="margin-top:14px;">Etsy Fees: <strong id="fFees">$3.78</strong></div>
+        <div class="stat" id="fNet">$16.22 net</div>
+        <div style="color:var(--muted);font-size:0.88rem;" id="fMargin">46.3% margin</div>
+      </div>
+      <div class="card">
+        <h2 style="margin-top:0;">Reverse Target-Profit Price</h2>
+        <label>Desired Net Profit ($)<input id="rTarget" type="number" min="1" step="0.5" value="15" /></label>
+        <label>Item Cost / COGS ($)<input id="rCogs" type="number" min="0" step="0.5" value="10" /></label>
+        <label>Shipping Cost ($)<input id="rShip" type="number" min="0" step="0.5" value="5" /></label>
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input id="rAds" type="checkbox" /> Include 15% Offsite Ads fee</label>
+        <div style="margin-top:14px;">List on Etsy at:</div>
+        <div class="stat" id="rPrice">$33.65</div>
+        <div style="color:var(--muted);font-size:0.88rem;" id="rFees">Estimated Etsy fees: $3.65</div>
+      </div>
+    </div>
+    <div class="card">
+      <strong>Want this inside your browser while sourcing or listing?</strong>
+      <div class="btn-row">
+        <a class="btn" href="./sellermargin-chrome-v1.0.0.zip" download>Download Chrome Extension (.zip)</a>
+        <a class="btn btn-sec" href="./sellermargin-firefox-v1.0.0.zip" download>Download Firefox (.zip)</a>
+        <a class="btn btn-sec" style="border-color:var(--accent);color:#6ee7b7;" href="https://buy.stripe.com/00w9AU2zFbkzggPfdddwc0c" target="_blank" rel="noopener">Unlock Pro Lifetime ($19) &rarr;</a>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const r2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100;
+      const fPrice = document.getElementById('fPrice'), fCogs = document.getElementById('fCogs'), fShip = document.getElementById('fShip'), fAds = document.getElementById('fAds');
+      const rTarget = document.getElementById('rTarget'), rCogs = document.getElementById('rCogs'), rShip = document.getElementById('rShip'), rAds = document.getElementById('rAds');
+      function updateForward() {
+        const p = Math.max(0, Number(fPrice.value) || 0), cost = Math.max(0, Number(fCogs.value) || 0) + Math.max(0, Number(fShip.value) || 0);
+        const rate = 0.095 + (fAds.checked ? 0.15 : 0);
+        const fees = p > 0 ? r2(p * rate + 0.45) : 0;
+        const net = r2(p - fees - cost);
+        const m = p > 0 ? r2((net / p) * 100) : 0;
+        document.getElementById('fFees').textContent = `$${fees.toFixed(2)}`;
+        document.getElementById('fNet').textContent = `$${net.toFixed(2)} net`;
+        document.getElementById('fMargin').textContent = `${m.toFixed(1)}% margin`;
+      }
+      function updateReverse() {
+        const t = Math.max(0, Number(rTarget.value) || 0), cost = Math.max(0, Number(rCogs.value) || 0) + Math.max(0, Number(rShip.value) || 0);
+        const rate = 0.095 + (rAds.checked ? 0.15 : 0);
+        const req = r2((t + cost + 0.45) / (1 - rate));
+        const fees = r2(req * rate + 0.45);
+        document.getElementById('rPrice').textContent = `$${req.toFixed(2)}`;
+        document.getElementById('rFees').textContent = `Estimated Etsy fees: $${fees.toFixed(2)}`;
+      }
+      [fPrice, fCogs, fShip, fAds].forEach((e) => e.addEventListener('input', updateForward));
+      [rTarget, rCogs, rShip, rAds].forEach((e) => e.addEventListener('input', updateReverse));
+      updateForward(); updateReverse();
+    })();
+  </script>
+</body>
+</html>

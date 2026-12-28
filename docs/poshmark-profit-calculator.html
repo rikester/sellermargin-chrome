@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Poshmark Fee &amp; Reverse Profit Calculator ($2.95 or 20%) | SellerMargin</title>
+  <meta name="description" content="Exact Poshmark fee calculator ($2.95 flat under $15, 20% at $15+) with reverse target-profit pricing across the $15 fee threshold." />
+  <link rel="canonical" href="https://rikester.github.io/sellermargin-chrome/poshmark-profit-calculator.html" />
+  <style>
+    :root { --bg:#07111a; --surface:#0f172a; --border:#1e293b; --text:#f8fafc; --muted:#94a3b8; --accent:#10b981; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    .wrap { max-width:960px; margin:0 auto; padding:34px 20px 60px; }
+    .nav { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:22px; font-size:0.86rem; }
+    .nav a { color:#6ee7b7; text-decoration:none; padding:5px 10px; border:1px solid #1e293b; border-radius:999px; background:#0f172a; }
+    h1 { font-size:clamp(1.7rem,3.4vw,2.45rem); margin:0 0 10px; line-height:1.15; }
+    .lead { color:var(--muted); margin:0 0 22px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:22px; margin-bottom:18px; }
+    label { display:block; font-size:0.86rem; color:#cbd5e1; margin-bottom:10px; }
+    input[type="number"] { width:100%; margin-top:4px; padding:9px 10px; border-radius:8px; border:1px solid #334155; background:#07111a; color:#f8fafc; }
+    .stat { font-size:1.75rem; font-weight:800; color:#6ee7b7; }
+    .btn-row { display:flex; gap:12px; flex-wrap:wrap; margin-top:18px; }
+    .btn { display:inline-block; background:var(--accent); color:#052e16; font-weight:800; padding:11px 18px; border-radius:10px; text-decoration:none; }
+    .btn-sec { background:#1e293b; color:var(--text); border:1px solid #334155; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a href="./">&larr; SellerMargin Home</a>
+      <a href="./etsy-profit-calculator.html">Etsy Calculator</a>
+      <a href="./ebay-fee-calculator.html">eBay Calculator</a>
+      <a href="./poshmark-profit-calculator.html">Poshmark Calculator</a>
+      <a href="./mercari-depop-fee-calculator.html">Mercari vs Depop</a>
+    </nav>
+    <h1>Poshmark Fee &amp; Reverse Profit Calculator</h1>
+    <p class="lead">Automatically handles Poshmark's $2.95 flat fee under $15 and 20% commission at $15+.</p>
+    <div class="grid">
+      <div class="card">
+        <h2 style="margin-top:0;">Forward Net Profit</h2>
+        <label>Sale Price ($)<input id="fPrice" type="number" min="1" step="0.5" value="28" /></label>
+        <label>Item Cost / COGS ($)<input id="fCogs" type="number" min="0" step="0.5" value="8" /></label>
+        <label>Shipping Discount You Cover ($)<input id="fShip" type="number" min="0" step="0.5" value="0" /></label>
+        <div style="margin-top:14px;">Poshmark Fee: <strong id="fFees">$5.60</strong></div>
+        <div class="stat" id="fNet">$14.40 net</div>
+        <div style="color:var(--muted);font-size:0.88rem;" id="fTier">20% tier ($15+ sale)</div>
+      </div>
+      <div class="card">
+        <h2 style="margin-top:0;">Reverse Target-Profit Price</h2>
+        <label>Desired Net Profit ($)<input id="rTarget" type="number" min="1" step="0.5" value="15" /></label>
+        <label>Item Cost / COGS ($)<input id="rCogs" type="number" min="0" step="0.5" value="8" /></label>
+        <label>Shipping Discount You Cover ($)<input id="rShip" type="number" min="0" step="0.5" value="0" /></label>
+        <div style="margin-top:14px;">List on Poshmark at:</div>
+        <div class="stat" id="rPrice">$28.75</div>
+        <div style="color:var(--muted);font-size:0.88rem;" id="rFees">Estimated Poshmark fee: $5.75</div>
+      </div>
+    </div>
+    <div class="card">
+      <strong>Get instant Poshmark + 5-platform math in your side panel:</strong>
+      <div class="btn-row">
+        <a class="btn" href="./sellermargin-chrome-v1.0.0.zip" download>Download Chrome Extension (.zip)</a>
+        <a class="btn btn-sec" href="./sellermargin-firefox-v1.0.0.zip" download>Download Firefox (.zip)</a>
+        <a class="btn btn-sec" style="border-color:var(--accent);color:#6ee7b7;" href="https://buy.stripe.com/00w9AU2zFbkzggPfdddwc0c" target="_blank" rel="noopener">Unlock Pro Lifetime ($19) &rarr;</a>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const r2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100;
+      const fPrice = document.getElementById('fPrice'), fCogs = document.getElementById('fCogs'), fShip = document.getElementById('fShip');
+      const rTarget = document.getElementById('rTarget'), rCogs = document.getElementById('rCogs'), rShip = document.getElementById('rShip');
+      function updateForward() {
+        const p = Math.max(0, Number(fPrice.value) || 0), cost = Math.max(0, Number(fCogs.value) || 0) + Math.max(0, Number(fShip.value) || 0);
+        const fees = p <= 0 ? 0 : (p < 15 ? 2.95 : r2(p * 0.20));
+        const net = r2(p - fees - cost);
+        document.getElementById('fFees').textContent = `$${fees.toFixed(2)}`;
+        document.getElementById('fNet').textContent = `$${net.toFixed(2)} net`;
+        document.getElementById('fTier').textContent = p < 15 ? 'Flat $2.95 tier (under $15)' : '20% tier ($15+ sale)';
+      }
+      function updateReverse() {
+        const t = Math.max(0, Number(rTarget.value) || 0), cost = Math.max(0, Number(rCogs.value) || 0) + Math.max(0, Number(rShip.value) || 0);
+        const under15 = r2(t + cost + 2.95);
+        const req = under15 < 15 ? under15 : Math.max(15, r2((t + cost) / 0.80));
+        const fees = req < 15 ? 2.95 : r2(req * 0.20);
+        document.getElementById('rPrice').textContent = `$${req.toFixed(2)}`;
+        document.getElementById('rFees').textContent = `Estimated Poshmark fee: $${fees.toFixed(2)}`;
+      }
+      [fPrice, fCogs, fShip].forEach((e) => e.addEventListener('input', updateForward));
+      [rTarget, rCogs, rShip].forEach((e) => e.addEventListener('input', updateReverse));
+      updateForward(); updateReverse();
+    })();
+  </script>
+</body>
+</html>

@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://rikester.github.io/sellermargin-chrome/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://rikester.github.io/sellermargin-chrome/etsy-profit-calculator.html</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://rikester.github.io/sellermargin-chrome/ebay-fee-calculator.html</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://rikester.github.io/sellermargin-chrome/poshmark-profit-calculator.html</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://rikester.github.io/sellermargin-chrome/mercari-depop-fee-calculator.html</loc><changefreq>weekly</changefreq></url>
 </urlset>
